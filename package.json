@@ -1,0 +1,98 @@
+{
+  "name": "aicode-agent",
+  "displayName": "AICode Agent",
+  "description": "AI-powered code generation extension using OpenRouter API",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onCommand:aicode-agent.generate",
+    "onCommand:aicode-agent.setup",
+    "onView:aicode-agent-view"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aicode-agent.openChat",
+        "title": "AICode: Open Chat",
+        "description": "Open the chat panel"
+      },
+      {
+        "command": "aicode-agent.setup",
+        "title": "AICode: Setup API Key",
+        "description": "Configure your OpenRouter API key"
+      },
+      {
+        "command": "aicode-agent.generate",
+        "title": "AICode: Generate Code",
+        "description": "Generate code using AI (chat mode)"
+      },
+      {
+        "command": "aicode-agent.generateChat",
+        "title": "AICode: Open Chat Panel",
+        "description": "Open the chat panel for code generation"
+      },
+      {
+        "command": "aicode-agent.generateAtCursor",
+        "title": "AICode: Generate at Cursor",
+        "description": "Generate code at cursor or replace selection"
+      },
+      {
+        "command": "aicode-agent.viewHistory",
+        "title": "AICode: View History",
+        "description": "View previously generated code"
+      },
+      {
+        "command": "aicode-agent.applyCode",
+        "title": "AICode: Apply Generated Code",
+        "description": "Apply the generated code to your project"
+      },
+      {
+        "command": "aicode-agent.autoUpdate",
+        "title": "AICode: Auto Update File",
+        "description": "Apply last generated code directly to file"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "aicode-agent-view",
+          "name": "AICode Agent",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AICode Agent",
+      "properties": {
+        "aicode-agent.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenRouter API Key"
+        },
+        "aicode-agent.defaultModel": {
+          "type": "string",
+          "default": "anthropic/claude-3-haiku",
+          "description": "Default model to use for code generation"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "deploy": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "vsce": "^2.0.0"
+  }
+}
